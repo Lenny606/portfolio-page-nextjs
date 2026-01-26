@@ -1,0 +1,26 @@
+
+> nextjs-creative-portfolio-starter-code-files@0.1.0 dev /app
+> next dev
+
+ ⚠ Port 3000 is in use, trying 3001 instead.
+  ▲ Next.js 14.2.35
+  - Local:        http://lo ○ Compiling / ...
+ ✓ Compiled / in 15.7s (2516 modules)
+motion() is deprecated. Use motion.create() instead.
+0
+0
+0
+0
+0
+0
+0
+ GET / 200 in 16825ms
+ ✓ Compiled in 1559ms (1236 modules)
+0
+0
+0
+0
+0
+0
+0
+ GET / 200 in 111ms
