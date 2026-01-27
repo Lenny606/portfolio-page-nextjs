@@ -7,7 +7,7 @@ import {toast, Toaster} from "sonner";
 import {motion} from "framer-motion";
 
 export default function App() {
-    const {register, handleSubmit, formState: {errors}} = useForm();
+    const {register, handleSubmit, formState: {errors, isSubmitting}} = useForm();
 
     //animation config
     const item = {
@@ -35,7 +35,7 @@ export default function App() {
         // e.preventDefault();
         const toastId = toast.loading("Sending message...")
 
-        emailjs
+        return emailjs
             .send(
                 process.env.NEXT_PUBLIC_SERVICE_ID,
                 process.env.NEXT_PUBLIC_TEMPLATE_ID,
@@ -61,7 +61,7 @@ export default function App() {
                 },
             );
     };
-    const onSubmit = data => {
+    const onSubmit = async (data) => {
 
         //for email template
         const templateData = {
@@ -71,7 +71,7 @@ export default function App() {
             message: data.message
         }
 
-        sendEmail(templateData)
+        await sendEmail(templateData)
     };
     console.error(errors);
 
@@ -91,8 +91,13 @@ export default function App() {
                 className={'max-w-md w-full flex flex-col items-center justify-center space-y-4'}>
                 <motion.input
                     variants={item}
-                    className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
-                    type="text" placeholder="Name" {...register("name",
+                    className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 bg-background/20 border border-accent/30 border-solid backdrop-blur-[6px] shadow-glass-inset hover:shadow-glass-sm'}
+                    type="text"
+                    placeholder="Name"
+                    aria-label="Name"
+                    aria-invalid={errors.name ? "true" : "false"}
+                    aria-describedby={errors.name ? "name-error" : undefined}
+                    {...register("name",
                     {
                         required: "This field is required",
                         minLength: {
@@ -103,13 +108,18 @@ export default function App() {
                     })} />
                 {
                     errors.name && (
-                        <span className={'inline-block self-start text-accent'}>{errors.name.message}</span>
+                        <span id="name-error" className={'inline-block self-start text-accent'}>{errors.name.message}</span>
                     )
                 }
                 <motion.input
                     variants={item}
-                    className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
-                    type="text" placeholder="Email" {...register("email", {
+                    className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 bg-background/20 border border-accent/30 border-solid backdrop-blur-[6px] shadow-glass-inset hover:shadow-glass-sm'}
+                    type="text"
+                    placeholder="Email"
+                    aria-label="Email"
+                    aria-invalid={errors.email ? "true" : "false"}
+                    aria-describedby={errors.email ? "email-error" : undefined}
+                    {...register("email", {
                     required: 'This field is required',
                     pattern: {
                         value: /^\S+@\S+$/i,
@@ -118,14 +128,18 @@ export default function App() {
                 })} />
                 {
                     errors.email && (
-                        <span className={'inline-block self-start text-accent'}>{errors.email.message}</span>
+                        <span id="email-error" className={'inline-block self-start text-accent'}>{errors.email.message}</span>
                     )
                 }
                 <motion.textarea
                     variants={item}
-                    className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
+                    className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 bg-background/20 border border-accent/30 border-solid backdrop-blur-[6px] shadow-glass-inset hover:shadow-glass-sm'}
                     rows={5}
-                    placeholder="Message" {...register("message", {
+                    placeholder="Message"
+                    aria-label="Message"
+                    aria-invalid={errors.message ? "true" : "false"}
+                    aria-describedby={errors.message ? "message-error" : undefined}
+                    {...register("message", {
                     required: 'This field is required',
                     minLength: {
                         value: 2,
@@ -139,14 +153,15 @@ export default function App() {
                 })} />
                 {
                     errors.message && (
-                        <span className={'inline-block self-start text-accent'}>{errors.message.message}</span>
+                        <span id="message-error" className={'inline-block self-start text-accent'}>{errors.message.message}</span>
                     )
                 }
                 <motion.input
                     variants={item}
                     type="submit"
-                    value={'Send'}
-                    className={'px-10 py-4 rounded-md shadow-lg bg-background border border-accent/30 border-solid hover:shadow-glass-sm backdrop-blur-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 cursor-pointer capitalize'}
+                    value={isSubmitting ? 'Sending...' : 'Send'}
+                    disabled={isSubmitting}
+                    className={'px-10 py-4 rounded-md shadow-lg bg-background border border-accent/30 border-solid hover:shadow-glass-sm backdrop-blur-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 cursor-pointer capitalize disabled:opacity-70 disabled:cursor-not-allowed'}
                 />
             </motion.form>
         </>
