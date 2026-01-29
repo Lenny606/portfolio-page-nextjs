@@ -73,7 +73,6 @@ export default function App() {
 
         sendEmail(templateData)
     };
-    console.error(errors);
 
     return (
 
@@ -89,59 +88,85 @@ export default function App() {
                 animate={"show"}
                 onSubmit={handleSubmit(onSubmit)}
                 className={'max-w-md w-full flex flex-col items-center justify-center space-y-4'}>
-                <motion.input
-                    variants={item}
-                    className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
-                    type="text" placeholder="Name" {...register("name",
+
+                <motion.div variants={item} className="w-full flex flex-col gap-2">
+                    <label htmlFor="name" className="sr-only">Name</label>
+                    <input
+                        id="name"
+                        className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
+                        type="text"
+                        placeholder="Name"
+                        aria-invalid={!!errors.name}
+                        aria-describedby={errors.name ? "name-error" : undefined}
+                        {...register("name", {
+                            required: "This field is required",
+                            minLength: {
+                                value: 2,
+                                message: "Name must have at least 2 characters"
+                            },
+                            maxLength: 80
+                        })}
+                    />
                     {
-                        required: "This field is required",
-                        minLength: {
-                            value: 2,
-                            message: "Name must have at least 2 characters"
-                        },
-                        maxLength: 80
-                    })} />
-                {
-                    errors.name && (
-                        <span className={'inline-block self-start text-accent'}>{errors.name.message}</span>
-                    )
-                }
-                <motion.input
-                    variants={item}
-                    className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
-                    type="text" placeholder="Email" {...register("email", {
-                    required: 'This field is required',
-                    pattern: {
-                        value: /^\S+@\S+$/i,
-                        message: 'Please enter a valid email address'
+                        errors.name && (
+                            <span id="name-error" className={'inline-block self-start text-accent'}>{errors.name.message}</span>
+                        )
                     }
-                })} />
-                {
-                    errors.email && (
-                        <span className={'inline-block self-start text-accent'}>{errors.email.message}</span>
-                    )
-                }
-                <motion.textarea
-                    variants={item}
-                    className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
-                    rows={5}
-                    placeholder="Message" {...register("message", {
-                    required: 'This field is required',
-                    minLength: {
-                        value: 2,
-                        message: "Message must have at least 2 characters"
-                    },
-                    maxLength: {
-                        value: 256,
-                        message: "Message must have less than 256 characters"
-                    },
-                    max: 256, min: 50
-                })} />
-                {
-                    errors.message && (
-                        <span className={'inline-block self-start text-accent'}>{errors.message.message}</span>
-                    )
-                }
+                </motion.div>
+
+                <motion.div variants={item} className="w-full flex flex-col gap-2">
+                    <label htmlFor="email" className="sr-only">Email</label>
+                    <input
+                        id="email"
+                        className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
+                        type="text"
+                        placeholder="Email"
+                        aria-invalid={!!errors.email}
+                        aria-describedby={errors.email ? "email-error" : undefined}
+                        {...register("email", {
+                            required: 'This field is required',
+                            pattern: {
+                                value: /^\S+@\S+$/i,
+                                message: 'Please enter a valid email address'
+                            }
+                        })}
+                    />
+                    {
+                        errors.email && (
+                            <span id="email-error" className={'inline-block self-start text-accent'}>{errors.email.message}</span>
+                        )
+                    }
+                </motion.div>
+
+                <motion.div variants={item} className="w-full flex flex-col gap-2">
+                    <label htmlFor="message" className="sr-only">Message</label>
+                    <textarea
+                        id="message"
+                        className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
+                        rows={5}
+                        placeholder="Message"
+                        aria-invalid={!!errors.message}
+                        aria-describedby={errors.message ? "message-error" : undefined}
+                        {...register("message", {
+                            required: 'This field is required',
+                            minLength: {
+                                value: 2,
+                                message: "Message must have at least 2 characters"
+                            },
+                            maxLength: {
+                                value: 256,
+                                message: "Message must have less than 256 characters"
+                            },
+                            max: 256, min: 50
+                        })}
+                    />
+                    {
+                        errors.message && (
+                            <span id="message-error" className={'inline-block self-start text-accent'}>{errors.message.message}</span>
+                        )
+                    }
+                </motion.div>
+
                 <motion.input
                     variants={item}
                     type="submit"
