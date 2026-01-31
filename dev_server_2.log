@@ -1,0 +1,22 @@
+
+> nextjs-creative-portfolio-starter-code-files@0.1.0 dev /app
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+  - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 2.7s
+ ○ Compiling /contact ...
+ ✓ Compiled /contact in 10.8s (1377 modules)
+motion() is deprecated. Use motion.create() instead.
+{}
+ GET /contact 200 in 11485ms
+ ✓ Compiled in 749ms (670 modules)
+{}
+ GET /contact?name=Test+User&email=test%40example.com&message=This+is+a+test+message+to+verify+the+loading+state. 200 in 159ms
+{}
+ GET /contact 200 in 50ms
+{}
+ GET /contact 200 in 33ms
