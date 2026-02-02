@@ -7,20 +7,21 @@ import {createPortal} from "react-dom";
 
 const Modal = ({onClose, toggle}) => {
     return createPortal(
-        <div className={'fixed inset-0 bg-background/60 backdrop-blur-sm flex items-center justify-center'}>
+        <div role="dialog" aria-modal="true" aria-labelledby="modal-title" className={'fixed inset-0 bg-background/60 backdrop-blur-sm flex items-center justify-center'}>
             <div
                 className={'g-background/20 border border-accent/30 border-solid backdrop-blur-[6px] py-8 px-8 xs:px-10 sm:px-16 rounded shadow-glass-inset text-center space-y-8'}>
-                <p className={'font-light'}>Play music in background ?</p>
+                <p id="modal-title" className={'font-light'}>Play music in background ?</p>
                 <div className={'flex items-center justify-center space-x-4'}>
                     <button onClick={toggle}
+                            aria-label="Yes, play music"
                             className={'px-4 py-2 border border-accent/30 border-solid hover:shadow-glass-sm rounded mr-2'}>Yes
                     </button>
                     <button onClick={onClose}
+                            aria-label="No, do not play music"
                             className={'px-4 py-2 border border-accent/30 border-solid hover:shadow-glass-sm rounded'}>No
                     </button>
                 </div>
             </div>
-            modal
         </div>,
         document.getElementById("modal")
     )
@@ -91,6 +92,8 @@ const SoundButton = () => {
                 transition={{delay: 1}}
 
                 onClick={toggleSound}
+                aria-label={isPlaying ? "Mute sound" : "Unmute sound"}
+                name={"sound"}
 
                 className={'text-foreground rounded-full flex items-center justify-center bg-background/20 border border-accent/30 border-solid backdrop-blur-[6px] shadow-glass-inset hover:shadow-glass-inset-sm fixed top-4 right-4 w-fit self-start z-50 p-2.5 xs:p-4'}
             >
