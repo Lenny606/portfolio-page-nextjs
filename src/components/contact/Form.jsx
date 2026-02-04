@@ -7,7 +7,7 @@ import {toast, Toaster} from "sonner";
 import {motion} from "framer-motion";
 
 export default function App() {
-    const {register, handleSubmit, formState: {errors}} = useForm();
+    const {register, handleSubmit, formState: {errors, isSubmitting}} = useForm();
 
     //animation config
     const item = {
@@ -35,7 +35,7 @@ export default function App() {
         // e.preventDefault();
         const toastId = toast.loading("Sending message...")
 
-        emailjs
+        return emailjs
             .send(
                 process.env.NEXT_PUBLIC_SERVICE_ID,
                 process.env.NEXT_PUBLIC_TEMPLATE_ID,
@@ -71,7 +71,7 @@ export default function App() {
             message: data.message
         }
 
-        sendEmail(templateData)
+        return sendEmail(templateData)
     };
     console.error(errors);
 
@@ -92,7 +92,10 @@ export default function App() {
                 <motion.input
                     variants={item}
                     className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
-                    type="text" placeholder="Name" {...register("name",
+                    type="text"
+                    placeholder="Name"
+                    aria-label="Name"
+                    {...register("name",
                     {
                         required: "This field is required",
                         minLength: {
@@ -109,7 +112,10 @@ export default function App() {
                 <motion.input
                     variants={item}
                     className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
-                    type="text" placeholder="Email" {...register("email", {
+                    type="text"
+                    placeholder="Email"
+                    aria-label="Email"
+                    {...register("email", {
                     required: 'This field is required',
                     pattern: {
                         value: /^\S+@\S+$/i,
@@ -125,7 +131,9 @@ export default function App() {
                     variants={item}
                     className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
                     rows={5}
-                    placeholder="Message" {...register("message", {
+                    placeholder="Message"
+                    aria-label="Message"
+                    {...register("message", {
                     required: 'This field is required',
                     minLength: {
                         value: 2,
@@ -145,8 +153,9 @@ export default function App() {
                 <motion.input
                     variants={item}
                     type="submit"
-                    value={'Send'}
-                    className={'px-10 py-4 rounded-md shadow-lg bg-background border border-accent/30 border-solid hover:shadow-glass-sm backdrop-blur-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 cursor-pointer capitalize'}
+                    disabled={isSubmitting}
+                    value={isSubmitting ? 'Sending...' : 'Send'}
+                    className={'px-10 py-4 rounded-md shadow-lg bg-background border border-accent/30 border-solid hover:shadow-glass-sm backdrop-blur-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 cursor-pointer capitalize disabled:opacity-50 disabled:cursor-not-allowed'}
                 />
             </motion.form>
         </>
