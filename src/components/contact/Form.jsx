@@ -2,12 +2,12 @@
 import React from 'react';
 import {useForm} from 'react-hook-form';
 import * as emailjs from "@emailjs/browser";
-import process from "next/dist/build/webpack/loaders/resolve-url-loader/lib/postcss";
 import {toast, Toaster} from "sonner";
 import {motion} from "framer-motion";
+import {Loader2} from "lucide-react";
 
 export default function App() {
-    const {register, handleSubmit, formState: {errors}} = useForm();
+    const {register, handleSubmit, formState: {errors, isSubmitting}} = useForm();
 
     //animation config
     const item = {
@@ -32,10 +32,9 @@ export default function App() {
         }
     }
     const sendEmail = (params) => {
-        // e.preventDefault();
         const toastId = toast.loading("Sending message...")
 
-        emailjs
+        return emailjs
             .send(
                 process.env.NEXT_PUBLIC_SERVICE_ID,
                 process.env.NEXT_PUBLIC_TEMPLATE_ID,
@@ -71,17 +70,13 @@ export default function App() {
             message: data.message
         }
 
-        sendEmail(templateData)
+        return sendEmail(templateData)
     };
-    console.error(errors);
 
     return (
 
         <>
             <Toaster richColors={true}/>
-
-            {/*<h1 className={'text-4xl text-foreground font-bold'}>Contact Me</h1>*/}
-            {/*<p className={'text-sm text-foreground'}>Please fill out the form below to get in touch.</p>*/}
 
             <motion.form
                 variants={container}
@@ -92,7 +87,12 @@ export default function App() {
                 <motion.input
                     variants={item}
                     className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
-                    type="text" placeholder="Name" {...register("name",
+                    type="text"
+                    placeholder="Name"
+                    aria-label="Name"
+                    aria-invalid={errors.name ? "true" : "false"}
+                    aria-describedby={errors.name ? "name-error" : undefined}
+                    {...register("name",
                     {
                         required: "This field is required",
                         minLength: {
@@ -103,13 +103,18 @@ export default function App() {
                     })} />
                 {
                     errors.name && (
-                        <span className={'inline-block self-start text-accent'}>{errors.name.message}</span>
+                        <span id="name-error" className={'inline-block self-start text-accent'}>{errors.name.message}</span>
                     )
                 }
                 <motion.input
                     variants={item}
                     className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
-                    type="text" placeholder="Email" {...register("email", {
+                    type="text"
+                    placeholder="Email"
+                    aria-label="Email"
+                    aria-invalid={errors.email ? "true" : "false"}
+                    aria-describedby={errors.email ? "email-error" : undefined}
+                    {...register("email", {
                     required: 'This field is required',
                     pattern: {
                         value: /^\S+@\S+$/i,
@@ -118,14 +123,18 @@ export default function App() {
                 })} />
                 {
                     errors.email && (
-                        <span className={'inline-block self-start text-accent'}>{errors.email.message}</span>
+                        <span id="email-error" className={'inline-block self-start text-accent'}>{errors.email.message}</span>
                     )
                 }
                 <motion.textarea
                     variants={item}
                     className={'w-full p-2 rounded-md shadow-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 custom-bg'}
                     rows={5}
-                    placeholder="Message" {...register("message", {
+                    placeholder="Message"
+                    aria-label="Message"
+                    aria-invalid={errors.message ? "true" : "false"}
+                    aria-describedby={errors.message ? "message-error" : undefined}
+                    {...register("message", {
                     required: 'This field is required',
                     minLength: {
                         value: 2,
@@ -139,15 +148,24 @@ export default function App() {
                 })} />
                 {
                     errors.message && (
-                        <span className={'inline-block self-start text-accent'}>{errors.message.message}</span>
+                        <span id="message-error" className={'inline-block self-start text-accent'}>{errors.message.message}</span>
                     )
                 }
-                <motion.input
+                <motion.button
                     variants={item}
                     type="submit"
-                    value={'Send'}
-                    className={'px-10 py-4 rounded-md shadow-lg bg-background border border-accent/30 border-solid hover:shadow-glass-sm backdrop-blur-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 cursor-pointer capitalize'}
-                />
+                    disabled={isSubmitting}
+                    className={'px-10 py-4 rounded-md shadow-lg bg-background border border-accent/30 border-solid hover:shadow-glass-sm backdrop-blur-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 cursor-pointer capitalize flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed'}
+                >
+                    {isSubmitting ? (
+                        <>
+                            <Loader2 className="w-5 h-5 animate-spin" />
+                            <span>Sending...</span>
+                        </>
+                    ) : (
+                        'Send'
+                    )}
+                </motion.button>
             </motion.form>
         </>
 
