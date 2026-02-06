@@ -1,0 +1,21 @@
+
+> nextjs-creative-portfolio-starter-code-files@0.1.0 dev /app
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 1618ms
+ ○ Compiling / ...
+ ✓ Compiled / in 20s (2516 modules)
+motion() is deprecated. Use motion.create() instead.
+0
+0
+0
+0
+0
+0
+0
+ GET / 200 in 21460ms
+ ✓ Compiled in 1833ms (1236 modules)
